@@ -1,0 +1,12 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Material You: colors taken from the user's wallpaper on Android 12+ -->
+<resources>
+    <style name="AccentOverlay.Dynamic">
+        <item name="colorPrimary">@android:color/system_accent1_600</item>
+        <item name="colorPrimaryDark">@android:color/system_accent1_800</item>
+    </style>
+
+    <style name="AccentSettingsOverlay.Dynamic">
+        <item name="colorAccent">@android:color/system_accent1_400</item>
+    </style>
+</resources>

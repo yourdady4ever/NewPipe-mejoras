@@ -1,0 +1,105 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Accent color overlays, applied on top of the selected theme (see ThemeHelper#applyAccentColor) -->
+<resources>
+    <style name="AccentOverlay" />
+
+    <!-- Overridden in values-v31 with the system (wallpaper based) colors -->
+    <style name="AccentOverlay.Dynamic" />
+
+    <style name="AccentOverlay.Blue">
+        <item name="colorPrimary">#1565C0</item>
+        <item name="colorPrimaryDark">#0D47A1</item>
+    </style>
+
+    <style name="AccentOverlay.Indigo">
+        <item name="colorPrimary">#3949AB</item>
+        <item name="colorPrimaryDark">#283593</item>
+    </style>
+
+    <style name="AccentOverlay.Purple">
+        <item name="colorPrimary">#7B1FA2</item>
+        <item name="colorPrimaryDark">#4A148C</item>
+    </style>
+
+    <style name="AccentOverlay.Pink">
+        <item name="colorPrimary">#C2185B</item>
+        <item name="colorPrimaryDark">#880E4F</item>
+    </style>
+
+    <style name="AccentOverlay.Orange">
+        <item name="colorPrimary">#E65100</item>
+        <item name="colorPrimaryDark">#BF360C</item>
+    </style>
+
+    <style name="AccentOverlay.Green">
+        <item name="colorPrimary">#2E7D32</item>
+        <item name="colorPrimaryDark">#1B5E20</item>
+    </style>
+
+    <style name="AccentOverlay.Teal">
+        <item name="colorPrimary">#00796B</item>
+        <item name="colorPrimaryDark">#004D40</item>
+    </style>
+
+    <style name="AccentOverlay.BlueGrey">
+        <item name="colorPrimary">#455A64</item>
+        <item name="colorPrimaryDark">#263238</item>
+    </style>
+
+    <!-- Settings screens use colorAccent for switches and checkboxes -->
+    <style name="AccentSettingsOverlay" />
+
+    <style name="AccentSettingsOverlay.Dynamic" />
+
+    <style name="AccentSettingsOverlay.Blue">
+        <item name="colorAccent">#1E88E5</item>
+    </style>
+
+    <style name="AccentSettingsOverlay.Indigo">
+        <item name="colorAccent">#5C6BC0</item>
+    </style>
+
+    <style name="AccentSettingsOverlay.Purple">
+        <item name="colorAccent">#AB47BC</item>
+    </style>
+
+    <style name="AccentSettingsOverlay.Pink">
+        <item name="colorAccent">#EC407A</item>
+    </style>
+
+    <style name="AccentSettingsOverlay.Orange">
+        <item name="colorAccent">#FB8C00</item>
+    </style>
+
+    <style name="AccentSettingsOverlay.Green">
+        <item name="colorAccent">#43A047</item>
+    </style>
+
+    <style name="AccentSettingsOverlay.Teal">
+        <item name="colorAccent">#00897B</item>
+    </style>
+
+    <style name="AccentSettingsOverlay.BlueGrey">
+        <item name="colorAccent">#78909C</item>
+    </style>
+
+    <!-- Shorts player -->
+    <style name="ShortsActionText">
+        <item name="android:layout_width">wrap_content</item>
+        <item name="android:layout_height">wrap_content</item>
+        <item name="android:textColor">@android:color/white</item>
+        <item name="android:textSize">12sp</item>
+        <item name="android:shadowColor">#99000000</item>
+        <item name="android:shadowRadius">4</item>
+    </style>
+
+    <style name="ShortsActionButton">
+        <item name="android:layout_width">48dp</item>
+        <item name="android:layout_height">48dp</item>
+        <item name="android:layout_marginTop">6dp</item>
+        <item name="android:background">@drawable/shorts_round_button_bg</item>
+        <item name="android:padding">12dp</item>
+        <item name="android:scaleType">fitCenter</item>
+        <item name="tint">@android:color/white</item>
+    </style>
+</resources>

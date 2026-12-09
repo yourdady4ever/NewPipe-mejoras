@@ -1,0 +1,186 @@
+<?xml version="1.0" encoding="utf-8"?>
+<PreferenceScreen xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    android:key="personalization_preferences"
+    android:title="@string/settings_category_personalization_title">
+
+    <PreferenceCategory
+        android:layout="@layout/settings_category_header_layout"
+        android:title="@string/settings_category_shorts_title"
+        app:iconSpaceReserved="false">
+
+        <SwitchPreferenceCompat
+            android:defaultValue="true"
+            android:key="@string/shorts_player_enabled_key"
+            android:summary="@string/shorts_player_enabled_summary"
+            android:title="@string/shorts_player_enabled_title"
+            app:singleLineTitle="false"
+            app:iconSpaceReserved="false" />
+
+        <ListPreference
+            android:defaultValue="@string/shorts_on_end_default"
+            android:dependency="@string/shorts_player_enabled_key"
+            android:entries="@array/shorts_on_end_names"
+            android:entryValues="@array/shorts_on_end_values"
+            android:key="@string/shorts_on_end_key"
+            android:summary="%s"
+            android:title="@string/shorts_on_end_title"
+            app:singleLineTitle="false"
+            app:iconSpaceReserved="false" />
+
+        <SwitchPreferenceCompat
+            android:defaultValue="true"
+            android:dependency="@string/shorts_player_enabled_key"
+            android:key="@string/shorts_endless_key"
+            android:summary="@string/shorts_endless_summary"
+            android:title="@string/shorts_endless_title"
+            app:singleLineTitle="false"
+            app:iconSpaceReserved="false" />
+
+        <SwitchPreferenceCompat
+            android:defaultValue="false"
+            android:dependency="@string/shorts_player_enabled_key"
+            android:key="@string/shorts_start_muted_key"
+            android:title="@string/shorts_start_muted_title"
+            app:singleLineTitle="false"
+            app:iconSpaceReserved="false" />
+
+        <SwitchPreferenceCompat
+            android:defaultValue="false"
+            android:key="@string/hide_shorts_key"
+            android:summary="@string/hide_shorts_summary"
+            android:title="@string/hide_shorts_title"
+            app:singleLineTitle="false"
+            app:iconSpaceReserved="false" />
+    </PreferenceCategory>
+
+    <PreferenceCategory
+        android:layout="@layout/settings_category_header_layout"
+        android:title="@string/settings_category_sponsorblock_title"
+        app:iconSpaceReserved="false">
+
+        <SwitchPreferenceCompat
+            android:defaultValue="true"
+            android:key="@string/sponsorblock_enabled_key"
+            android:summary="@string/sponsorblock_enabled_summary"
+            android:title="@string/sponsorblock_enabled_title"
+            app:singleLineTitle="false"
+            app:iconSpaceReserved="false" />
+
+        <MultiSelectListPreference
+            android:defaultValue="@array/sponsorblock_categories_default"
+            android:dependency="@string/sponsorblock_enabled_key"
+            android:entries="@array/sponsorblock_categories_names"
+            android:entryValues="@array/sponsorblock_categories_values"
+            android:key="@string/sponsorblock_categories_key"
+            android:title="@string/sponsorblock_categories_title"
+            app:singleLineTitle="false"
+            app:iconSpaceReserved="false" />
+
+        <SwitchPreferenceCompat
+            android:defaultValue="true"
+            android:dependency="@string/sponsorblock_enabled_key"
+            android:key="@string/sponsorblock_notify_key"
+            android:title="@string/sponsorblock_notify_title"
+            app:singleLineTitle="false"
+            app:iconSpaceReserved="false" />
+
+        <SwitchPreferenceCompat
+            android:defaultValue="true"
+            android:key="@string/ryd_enabled_key"
+            android:summary="@string/ryd_enabled_summary"
+            android:title="@string/ryd_enabled_title"
+            app:singleLineTitle="false"
+            app:iconSpaceReserved="false" />
+    </PreferenceCategory>
+
+    <PreferenceCategory
+        android:layout="@layout/settings_category_header_layout"
+        android:title="@string/settings_category_webdav_title"
+        app:iconSpaceReserved="false">
+
+        <EditTextPreference
+            android:key="@string/webdav_url_key"
+            android:summary="@string/webdav_url_summary"
+            android:title="@string/webdav_url_title"
+            app:singleLineTitle="false"
+            app:iconSpaceReserved="false" />
+
+        <EditTextPreference
+            android:key="@string/webdav_user_key"
+            android:title="@string/webdav_user_title"
+            app:useSimpleSummaryProvider="true"
+            app:singleLineTitle="false"
+            app:iconSpaceReserved="false" />
+
+        <EditTextPreference
+            android:key="@string/webdav_password_key"
+            android:title="@string/webdav_password_title"
+            app:singleLineTitle="false"
+            app:iconSpaceReserved="false" />
+
+        <Preference
+            android:key="@string/webdav_test_key"
+            android:title="@string/webdav_test_title"
+            app:singleLineTitle="false"
+            app:iconSpaceReserved="false" />
+
+        <Preference
+            android:key="@string/webdav_upload_key"
+            android:summary="@string/webdav_upload_summary"
+            android:title="@string/webdav_upload_title"
+            app:singleLineTitle="false"
+            app:iconSpaceReserved="false" />
+
+        <Preference
+            android:key="@string/webdav_download_key"
+            android:summary="@string/webdav_download_summary"
+            android:title="@string/webdav_download_title"
+            app:singleLineTitle="false"
+            app:iconSpaceReserved="false" />
+
+        <SwitchPreferenceCompat
+            android:defaultValue="false"
+            android:key="@string/webdav_auto_upload_key"
+            android:summary="@string/webdav_auto_upload_summary"
+            android:title="@string/webdav_auto_upload_title"
+            app:singleLineTitle="false"
+            app:iconSpaceReserved="false" />
+    </PreferenceCategory>
+
+    <PreferenceCategory
+        android:layout="@layout/settings_category_header_layout"
+        android:title="@string/settings_category_mejoras_update_title"
+        app:iconSpaceReserved="false">
+
+        <SwitchPreferenceCompat
+            android:defaultValue="true"
+            android:key="@string/mejoras_auto_update_key"
+            android:summary="@string/mejoras_auto_update_summary"
+            android:title="@string/mejoras_auto_update_title"
+            app:singleLineTitle="false"
+            app:iconSpaceReserved="false" />
+
+        <Preference
+            android:key="@string/mejoras_check_update_key"
+            android:title="@string/mejoras_check_update_title"
+            app:singleLineTitle="false"
+            app:iconSpaceReserved="false" />
+    </PreferenceCategory>
+
+    <PreferenceCategory
+        android:layout="@layout/settings_category_header_layout"
+        android:title="@string/settings_category_accent_title"
+        app:iconSpaceReserved="false">
+
+        <ListPreference
+            android:defaultValue="@string/accent_color_default"
+            android:entries="@array/accent_color_names"
+            android:entryValues="@array/accent_color_values"
+            android:key="@string/accent_color_key"
+            android:summary="%s"
+            android:title="@string/accent_color_title"
+            app:singleLineTitle="false"
+            app:iconSpaceReserved="false" />
+    </PreferenceCategory>
+</PreferenceScreen>

@@ -1,0 +1,212 @@
+<?xml version="1.0" encoding="utf-8"?>
+<FrameLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    xmlns:tools="http://schemas.android.com/tools"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    android:background="@android:color/black">
+
+    <com.google.android.exoplayer2.ui.AspectRatioFrameLayout
+        android:id="@+id/short_surface_frame"
+        android:layout_width="match_parent"
+        android:layout_height="match_parent"
+        android:layout_gravity="center">
+
+        <TextureView
+            android:id="@+id/short_texture"
+            android:layout_width="match_parent"
+            android:layout_height="match_parent" />
+    </com.google.android.exoplayer2.ui.AspectRatioFrameLayout>
+
+    <ImageView
+        android:id="@+id/short_thumbnail"
+        android:layout_width="match_parent"
+        android:layout_height="match_parent"
+        android:importantForAccessibility="no"
+        android:scaleType="centerCrop" />
+
+    <View
+        android:id="@+id/short_touch_area"
+        android:layout_width="match_parent"
+        android:layout_height="match_parent" />
+
+    <ImageView
+        android:id="@+id/short_play_pause"
+        android:layout_width="80dp"
+        android:layout_height="80dp"
+        android:layout_gravity="center"
+        android:alpha="0"
+        android:background="@drawable/shorts_round_button_bg"
+        android:importantForAccessibility="no"
+        android:padding="16dp"
+        android:src="@drawable/ic_play_arrow"
+        app:tint="@android:color/white" />
+
+    <ProgressBar
+        android:id="@+id/short_loading"
+        style="?android:attr/progressBarStyleLarge"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:layout_gravity="center"
+        android:indeterminateTint="@android:color/white" />
+
+    <TextView
+        android:id="@+id/short_error"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:layout_gravity="center"
+        android:gravity="center"
+        android:padding="24dp"
+        android:textColor="@android:color/white"
+        android:textSize="16sp"
+        android:visibility="gone"
+        tools:text="@string/shorts_loading_error" />
+
+    <View
+        android:layout_width="match_parent"
+        android:layout_height="260dp"
+        android:layout_gravity="bottom"
+        android:background="@drawable/shorts_bottom_gradient" />
+
+    <LinearLayout
+        android:id="@+id/short_info"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:layout_gravity="bottom|start"
+        android:layout_marginStart="12dp"
+        android:layout_marginEnd="76dp"
+        android:layout_marginBottom="28dp"
+        android:orientation="vertical">
+
+        <LinearLayout
+            android:id="@+id/short_uploader_row"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:background="?attr/selectableItemBackground"
+            android:gravity="center_vertical"
+            android:orientation="horizontal"
+            android:paddingTop="4dp"
+            android:paddingBottom="4dp">
+
+            <ImageView
+                android:id="@+id/short_uploader_avatar"
+                android:layout_width="32dp"
+                android:layout_height="32dp"
+                android:importantForAccessibility="no"
+                android:scaleType="centerCrop" />
+
+            <TextView
+                android:id="@+id/short_uploader"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:layout_marginStart="8dp"
+                android:ellipsize="end"
+                android:maxLines="1"
+                android:shadowColor="#99000000"
+                android:shadowRadius="4"
+                android:textColor="@android:color/white"
+                android:textSize="15sp"
+                android:textStyle="bold"
+                tools:text="Uploader" />
+        </LinearLayout>
+
+        <TextView
+            android:id="@+id/short_title"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="6dp"
+            android:ellipsize="end"
+            android:maxLines="3"
+            android:shadowColor="#99000000"
+            android:shadowRadius="4"
+            android:textColor="@android:color/white"
+            android:textSize="14sp"
+            tools:text="Title" />
+
+        <TextView
+            android:id="@+id/short_views"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="2dp"
+            android:shadowColor="#99000000"
+            android:shadowRadius="4"
+            android:textColor="#DDFFFFFF"
+            android:textSize="12sp"
+            tools:text="1.2M views" />
+    </LinearLayout>
+
+    <LinearLayout
+        android:id="@+id/short_actions"
+        android:layout_width="64dp"
+        android:layout_height="wrap_content"
+        android:layout_gravity="bottom|end"
+        android:layout_marginEnd="6dp"
+        android:layout_marginBottom="28dp"
+        android:gravity="center_horizontal"
+        android:orientation="vertical">
+
+        <ImageView
+            android:layout_width="44dp"
+            android:layout_height="44dp"
+            android:importantForAccessibility="no"
+            android:padding="10dp"
+            android:src="@drawable/ic_thumb_up"
+            app:tint="@android:color/white" />
+
+        <TextView
+            android:id="@+id/short_likes"
+            style="@style/ShortsActionText"
+            tools:text="12K" />
+
+        <ImageView
+            android:id="@+id/short_dislike_icon"
+            android:layout_width="44dp"
+            android:layout_height="44dp"
+            android:layout_marginTop="8dp"
+            android:importantForAccessibility="no"
+            android:padding="10dp"
+            android:src="@drawable/ic_thumb_down"
+            app:tint="@android:color/white" />
+
+        <TextView
+            android:id="@+id/short_dislikes"
+            style="@style/ShortsActionText"
+            tools:text="300" />
+
+        <ImageButton
+            android:id="@+id/short_mute"
+            style="@style/ShortsActionButton"
+            android:layout_marginTop="12dp"
+            android:contentDescription="@string/shorts_mute"
+            android:src="@drawable/ic_volume_up" />
+
+        <ImageButton
+            android:id="@+id/short_share"
+            style="@style/ShortsActionButton"
+            android:contentDescription="@string/share"
+            android:src="@drawable/ic_share" />
+
+        <ImageButton
+            android:id="@+id/short_download"
+            style="@style/ShortsActionButton"
+            android:contentDescription="@string/download"
+            android:src="@drawable/ic_file_download" />
+
+        <ImageButton
+            android:id="@+id/short_open_player"
+            style="@style/ShortsActionButton"
+            android:contentDescription="@string/shorts_open_regular_player"
+            android:src="@drawable/ic_fullscreen" />
+    </LinearLayout>
+
+    <SeekBar
+        android:id="@+id/short_seek"
+        android:layout_width="match_parent"
+        android:layout_height="24dp"
+        android:layout_gravity="bottom"
+        android:paddingStart="0dp"
+        android:paddingEnd="0dp"
+        android:progressBackgroundTint="#66FFFFFF"
+        android:progressTint="@android:color/white"
+        android:thumbTint="@android:color/white" />
+</FrameLayout>

@@ -1,0 +1,89 @@
+name: Compilar y publicar NewPipe mejoras
+
+on:
+  push:
+    branches: [mejoras]
+  schedule:
+    # cada lunes revisa si hay un extractor nuevo (lo que arregla cuando YouTube cambia)
+    - cron: "0 9 * * 1"
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+concurrency:
+  group: mejoras
+  cancel-in-progress: false
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: 21
+
+      - uses: gradle/actions/setup-gradle@v4
+
+      - name: Usar el extractor más reciente
+        id: extractor
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          latest=$(gh api repos/TeamNewPipe/NewPipeExtractor/releases/latest --jq .tag_name || true)
+          current=$(grep -oP 'teamnewpipe-newpipe-extractor = "\K[^"]+' gradle/libs.versions.toml)
+          echo "Extractor actual: $current, más reciente: $latest"
+          if [ -n "$latest" ] && [ "$latest" != "$current" ]; then
+            sed -i "s/teamnewpipe-newpipe-extractor = \"$current\"/teamnewpipe-newpipe-extractor = \"$latest\"/" gradle/libs.versions.toml
+            echo "updated=$latest" >> "$GITHUB_OUTPUT"
+          fi
+
+      - name: Decidir si publicar
+        id: decide
+        run: |
+          if [ "${{ github.event_name }}" != "schedule" ] || [ -n "${{ steps.extractor.outputs.updated }}" ]; then
+            echo "publish=true" >> "$GITHUB_OUTPUT"
+          else
+            echo "Nada nuevo esta semana"
+          fi
+
+      - name: Clave de firma
+        if: steps.decide.outputs.publish == 'true'
+        run: echo "${{ secrets.MEJORAS_KEYSTORE_BASE64 }}" | base64 -d > "$RUNNER_TEMP/mejoras.keystore"
+
+      - name: Compilar
+        if: steps.decide.outputs.publish == 'true'
+        env:
+          MEJORAS_KEYSTORE_FILE: ${{ runner.temp }}/mejoras.keystore
+          MEJORAS_KEYSTORE_PASSWORD: ${{ secrets.MEJORAS_KEYSTORE_PASSWORD }}
+          MEJORAS_KEY_ALIAS: ${{ secrets.MEJORAS_KEY_ALIAS }}
+          MEJORAS_KEY_PASSWORD: ${{ secrets.MEJORAS_KEY_PASSWORD }}
+        run: |
+          chmod +x gradlew
+          ./gradlew assembleContinuous --no-daemon \
+            -DversionCodeOverride=$((200000 + GITHUB_RUN_NUMBER)) \
+            -DversionNameSuffix=-mejoras.${GITHUB_RUN_NUMBER}
+          cp app/build/outputs/apk/continuous/app-continuous.apk NewPipe-mejoras.apk
+          rm -f "$RUNNER_TEMP/mejoras.keystore"
+
+      - name: Guardar el extractor nuevo
+        if: steps.decide.outputs.publish == 'true' && steps.extractor.outputs.updated != ''
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git commit -am "Extractor ${{ steps.extractor.outputs.updated }}"
+          git push
+
+      - name: Publicar
+        if: steps.decide.outputs.publish == 'true'
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          code=$((200000 + GITHUB_RUN_NUMBER))
+          extractor=$(grep -oP 'teamnewpipe-newpipe-extractor = "\K[^"]+' gradle/libs.versions.toml)
+          gh release create "v$code" NewPipe-mejoras.apk \
+            --title "NewPipe mejoras $code" \
+            --notes "Compilado automáticamente desde ${GITHUB_SHA::7}. Extractor: $extractor"
