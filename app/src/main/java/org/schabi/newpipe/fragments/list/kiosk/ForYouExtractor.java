@@ -26,6 +26,7 @@ import org.schabi.newpipe.extractor.stream.StreamType;
 import org.schabi.newpipe.shorts.ShortsHelper;
 import org.schabi.newpipe.util.ExtractorHelper;
 
+import java.util.concurrent.TimeUnit;
 import java.util.ArrayList;
 import java.util.Collections;
 import java.util.HashSet;
@@ -52,6 +53,7 @@ public final class ForYouExtractor extends KioskExtractor<StreamInfoItem> {
     private static final int RECENT_SEEDS = 6;
     private static final int FAVORITE_SEEDS = 2;
     private static final int RELATED_PER_SEED = 12;
+    private static final int SEED_TIMEOUT_SECONDS = 6;
     private static final int MAX_FEED = 40;
     private static final int MAX_ITEMS = 200;
 
@@ -124,13 +126,15 @@ public final class ForYouExtractor extends KioskExtractor<StreamInfoItem> {
         final List<List<StreamInfoItem>> related = Observable.fromIterable(seedUrls)
                 .concatMapEager(url -> ExtractorHelper.getStreamInfo(serviceId, url, false)
                         .subscribeOn(Schedulers.io())
+                        // a slow video must not hold back the whole page
+                        .timeout(SEED_TIMEOUT_SECONDS, TimeUnit.SECONDS)
                         .map(info -> filter(info.getRelatedItems(), watched,
                                 RELATED_PER_SEED))
                         .onErrorReturn(throwable -> {
                             Log.w(TAG, "Could not load related items of " + url, throwable);
                             return Collections.emptyList();
                         })
-                        .toObservable(), 4, 1)
+                        .toObservable(), RECENT_SEEDS + FAVORITE_SEEDS, 1)
                 .toList()
                 .blockingGet();
 

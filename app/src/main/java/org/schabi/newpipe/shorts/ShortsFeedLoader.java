@@ -19,6 +19,7 @@ import org.schabi.newpipe.extractor.linkhandler.ListLinkHandler;
 import org.schabi.newpipe.extractor.stream.StreamInfoItem;
 import org.schabi.newpipe.util.ExtractorHelper;
 
+import java.util.concurrent.TimeUnit;
 import java.util.ArrayList;
 import java.util.Collections;
 import java.util.LinkedHashSet;
@@ -38,6 +39,7 @@ public final class ShortsFeedLoader {
     private static final int MAX_CHANNELS = 8;
     private static final int MAX_PER_CHANNEL = 10;
     private static final int MAX_SHORTS = 60;
+    private static final int CHANNEL_TIMEOUT_SECONDS = 8;
 
     private ShortsFeedLoader() {
     }
@@ -61,7 +63,7 @@ public final class ShortsFeedLoader {
                 .subscribeOn(Schedulers.io())
                 .flatMap(channels -> Observable.fromIterable(channels)
                         .concatMapEager(url -> loadChannelShorts(serviceId, url, forceLoad)
-                                .toObservable(), 4, 1)
+                                .toObservable(), MAX_CHANNELS, 1)
                         .toList())
                 .map(ShortsFeedLoader::interleave);
     }
@@ -148,6 +150,8 @@ public final class ShortsFeedLoader {
                     }
                     return Single.just(Collections.<StreamInfoItem>emptyList());
                 })
+                // a slow channel must not hold back the others
+                .timeout(CHANNEL_TIMEOUT_SECONDS, TimeUnit.SECONDS)
                 .onErrorReturn(throwable -> {
                     Log.w(TAG, "Could not load Shorts of " + channelUrl, throwable);
                     return Collections.emptyList();

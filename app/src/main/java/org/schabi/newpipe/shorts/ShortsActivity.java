@@ -49,6 +49,7 @@ import org.schabi.newpipe.extractor.stream.StreamInfoItem;
 import org.schabi.newpipe.extractor.stream.StreamInfo;
 import org.schabi.newpipe.extractor.stream.VideoStream;
 import org.schabi.newpipe.local.history.HistoryRecordManager;
+import org.schabi.newpipe.player.helper.LoadController;
 import org.schabi.newpipe.player.helper.PlayerDataSource;
 import org.schabi.newpipe.player.resolver.VideoPlaybackResolver;
 import org.schabi.newpipe.util.ExtractorHelper;
@@ -111,6 +112,7 @@ public class ShortsActivity extends AppCompatActivity implements Player.Listener
 
     private ExoPlayer player;
     private VideoPlaybackResolver resolver;
+    private VideoPlaybackResolver prefetchResolver;
     private ViewPager2 pager;
     private ShortsAdapter adapter;
 
@@ -259,7 +261,26 @@ public class ShortsActivity extends AppCompatActivity implements Player.Listener
                     }
                 });
 
+        // a separate resolver for prefetching, since resolving changes the resolver's state
+        prefetchResolver = new VideoPlaybackResolver(this, dataSource,
+                new VideoPlaybackResolver.QualityResolver() {
+                    @Override
+                    public int getDefaultResolutionIndex(final List<VideoStream> sortedVideos) {
+                        return ListHelper.getDefaultResolutionIndex(ShortsActivity.this,
+                                sortedVideos);
+                    }
+
+                    @Override
+                    public int getOverrideResolutionIndex(final List<VideoStream> sortedVideos,
+                                                          final String playbackQuality) {
+                        return ListHelper.getResolutionIndex(ShortsActivity.this,
+                                sortedVideos, playbackQuality);
+                    }
+                });
+
         player = new ExoPlayer.Builder(this)
+                // Shorts are small: start as soon as half a second is buffered
+                .setLoadControl(new LoadController(500, 1500))
                 .setUsePlatformDiagnostics(false)
                 .build();
         player.setAudioAttributes(new AudioAttributes.Builder()
@@ -396,6 +417,7 @@ public class ShortsActivity extends AppCompatActivity implements Player.Listener
 
         prefetch(position + 1);
         prefetch(position + 2);
+        prefetch(position + 3);
         maybeExtendQueue(position);
     }
 
@@ -448,6 +470,19 @@ public class ShortsActivity extends AppCompatActivity implements Player.Listener
         }
         disposables.add(ExtractorHelper.getStreamInfo(serviceId, items.get(position).url, false)
                 .subscribeOn(Schedulers.io())
+                .observeOn(Schedulers.io())
+                .map(info -> {
+                    // also create the stream manifests now (they need network requests and are
+                    // cached), so that the Short starts right away when swiping to it
+                    try {
+                        synchronized (prefetchResolver) {
+                            prefetchResolver.resolve(info);
+                        }
+                    } catch (final Exception e) {
+                        Log.w(TAG, "Could not prepare short " + info.getId(), e);
+                    }
+                    return info;
+                })
                 .observeOn(AndroidSchedulers.mainThread())
                 .subscribe(info -> storeInfo(position, info), throwable -> { }));
     }
